@@ -1,0 +1,264 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & THEME PALETTES (LIGHT MODE & DARK MODE)
+   ========================================================================== */
+:root {
+  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Light Mode Palette (#F0EFE0, #83D7EA, #4688BD, #304B8E) */
+  --bg-page: #F0EFE0;
+  --bg-surface: #F8F7EE;
+  --bg-subtle: #E5E3CE;
+  --bg-header: rgba(240, 239, 224, 0.95);
+  --bg-control: rgba(229, 227, 206, 0.92);
+  --border-main: rgba(70, 136, 189, 0.65);
+  --border-strong: #304B8E;
+  --text-primary: #304B8E;
+  --text-secondary: #4688BD;
+  --grid-line: rgba(70, 136, 189, 0.11);
+  --panel-navy: #304B8E;
+  --panel-navy-deep: #24396E;
+  --pill-bg: #E5E3CE;
+  --pill-hover: #F8F7EE;
+}
+
+html.dark {
+  --bg-page: #0B1120;
+  --bg-surface: #131C31;
+  --bg-subtle: #1E293B;
+  --bg-header: rgba(11, 17, 32, 0.94);
+  --bg-control: rgba(19, 28, 49, 0.94);
+  --border-main: rgba(70, 136, 189, 0.48);
+  --border-strong: #83D7EA;
+  --text-primary: #F0EFE0;
+  --text-secondary: #83D7EA;
+  --grid-line: rgba(131, 215, 234, 0.06);
+  --panel-navy: #131C31;
+  --panel-navy-deep: #0F172A;
+  --pill-bg: #1E293B;
+  --pill-hover: #263449;
+}
+
+/* ==========================================================================
+   2. BASE RESET, LAYOUT & ARCHITECTURAL GRID
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  transition: background-color 200ms var(--ease-tactile), color 200ms var(--ease-tactile);
+}
+
+.bench-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ==========================================================================
+   3. ADAPTIVE THEME SURFACE UTILITIES
+   ========================================================================== */
+.theme-header {
+  background-color: var(--bg-header);
+  border-color: var(--border-main);
+  transition: background-color 200ms var(--ease-tactile), border-color 200ms var(--ease-tactile);
+}
+
+.theme-control-bar {
+  background-color: var(--bg-control);
+  border-color: var(--border-main);
+  transition: background-color 200ms var(--ease-tactile), border-color 200ms var(--ease-tactile);
+}
+
+.theme-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-main);
+  transition: background-color 200ms var(--ease-tactile), border-color 200ms var(--ease-tactile);
+}
+
+.theme-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-main);
+  transition: background-color 200ms var(--ease-tactile), border-color 200ms var(--ease-tactile);
+}
+
+.theme-page-bg {
+  background-color: var(--bg-page);
+  transition: background-color 200ms var(--ease-tactile);
+}
+
+.theme-pill {
+  background-color: var(--pill-bg);
+  border-color: var(--border-main);
+  color: var(--text-primary);
+  transition: background-color 200ms var(--ease-tactile), border-color 200ms var(--ease-tactile), color 200ms var(--ease-tactile);
+}
+
+.theme-pill:hover {
+  background-color: var(--pill-hover);
+}
+
+.theme-text-primary {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-navy-frame {
+  background-color: var(--panel-navy);
+  border-color: #4688BD;
+  transition: background-color 200ms var(--ease-tactile);
+}
+
+.theme-navy-bar {
+  background-color: var(--panel-navy-deep);
+  border-color: #4688BD;
+  transition: background-color 200ms var(--ease-tactile);
+}
+
+/* ==========================================================================
+   4. SCROLLBARS, TACTILE BUTTONS & RANGE SLIDER CONTROLS
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4688BD;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #304B8E;
+}
+
+.hw-btn {
+  min-height: 38px;
+  transition: transform 140ms var(--ease-tactile), background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  will-change: transform;
+}
+
+@media (pointer: coarse) {
+  .hw-btn {
+    min-height: 44px;
+  }
+}
+
+.hw-btn:active {
+  transform: translateY(2px) scale(0.985);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #D4D2B8;
+  height: 6px;
+  border-radius: 999px;
+  border: 1px solid #4688BD;
+}
+
+html.dark input[type="range"] {
+  background: #1E293B;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #304B8E;
+  border: 2px solid #83D7EA;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-tactile);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* ==========================================================================
+   5. 2D SCHEMATIC WIRE ANIMATION, VERILOG HIGHLIGHT & 3D VIEWPORT
+   ========================================================================== */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.wire-active {
+  stroke-dasharray: 6 2;
+  animation: flowDash 0.65s linear infinite;
+}
+
+.verilog-line {
+  transition: background-color 180ms var(--ease-snap), border-color 180ms var(--ease-snap);
+  border-left: 3px solid transparent;
+}
+
+.verilog-line.active-exec,
+.verilog-line.active-green,
+.verilog-line.active-yellow,
+.verilog-line.active-red,
+.verilog-line.active-walk {
+  background-color: rgba(131, 215, 234, 0.22);
+  border-left-color: #83D7EA;
+}
+
+.viewport-3d-height {
+  min-height: clamp(300px, 46vh, 520px);
+}
+
+canvas#three-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+canvas#three-canvas:active {
+  cursor: grabbing;
+}
+
+/* ==========================================================================
+   6. REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .wire-active {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .hw-btn,
+  body,
+  .theme-header,
+  .theme-control-bar,
+  .theme-card,
+  .theme-subtle,
+  .theme-page-bg,
+  .theme-pill,
+  .theme-navy-frame,
+  .theme-navy-bar {
+    transition: none !important;
+  }
+}
